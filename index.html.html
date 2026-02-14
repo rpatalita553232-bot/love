@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💕</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#ffc0cb,#ff9eb5,#ffe4ec);
+height:100vh;
+overflow:hidden;
+font-family:Poppins;
+}
+
+/* envelope screen */
+
+#envelopeScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff9eb5,#ffc0cb);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:10;
+cursor:pointer;
+}
+
+.envelope{
+font-size:120px;
+animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+0%{transform:scale(1);}
+25%{transform:scale(1.1);}
+50%{transform:scale(1);}
+75%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* main box */
+
+.mainBox{
+display:none;
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+text-align:center;
+position:relative;
+}
+
+.title{
+font-family:"Playfair Display";
+font-size:3rem;
+color:#cc0052;
+animation:fadeIn 2s;
+}
+
+/* buttons */
+
+.btn-yes{
+background:#ff4d88;
+color:white;
+font-size:1.3rem;
+box-shadow:0 0 20px #ff4d88;
+}
+
+.btn-yes:hover{
+transform:scale(1.1);
+background:#e6005c;
+}
+
+.btn-no{
+background:#ffb6c1;
+color:#99004d;
+position:absolute;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s infinite linear;
+opacity:0.6;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* final message */
+
+.finalMessage{
+display:none;
+font-size:2rem;
+color:#ff0066;
+margin-top:20px;
+animation:fadeIn 2s;
+}
+
+/* glow */
+
+.glow{
+animation:glowEffect 1s infinite alternate;
+}
+
+@keyframes glowEffect{
+from{box-shadow:0 0 20px pink;}
+to{box-shadow:0 0 60px hotpink;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.confetti{
+position:absolute;
+font-size:25px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+from{transform:translateY(-100px);}
+to{transform:translateY(100vh);opacity:0;}
+}
+
+.musicBtn{
+position:fixed;
+top:10px;
+right:10px;
+z-index:5;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- envelope intro -->
+
+<div id="envelopeScreen" onclick="openEnvelope()">
+
+<div class="text-center">
+
+<div class="envelope">💌</div>
+
+<h3 class="mt-3 text-white">Click to open</h3>
+
+</div>
+
+</div>
+
+<!-- music -->
+
+<button class="btn btn-light musicBtn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- floating hearts -->
+
+<div class="heart" style="left:10%">💖</div>
+<div class="heart" style="left:30%">💕</div>
+<div class="heart" style="left:50%">💗</div>
+<div class="heart" style="left:70%">💘</div>
+<div class="heart" style="left:90%">❤️</div>
+
+<!-- main content -->
+
+<div class="container h-100 d-flex justify-content-center align-items-center">
+
+<div class="mainBox col-md-6 glow" id="mainBox">
+
+<div class="title">Will you be my valentines? 💕</div>
+
+<button class="btn btn-yes btn-lg mt-4 me-3" onclick="yesClick()">Yes 💖</button>
+
+<button class="btn btn-no btn-lg mt-4" id="noBtn">No 💔</button>
+
+<div class="finalMessage" id="finalMessage">
+
+You just made my world complete 💕<br>
+I love you endlessly 🥰
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let noSize=1;
+let noTexts=[
+"No 💔",
+"are you sure 😢",
+"really sure? 🥺",
+"please? 😭",
+"last chance 😩",
+"wrong answer 😈"
+];
+
+let noIndex=0;
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const box=document.getElementById("mainBox");
+
+const maxX=box.clientWidth-noBtn.clientWidth;
+const maxY=box.clientHeight-noBtn.clientHeight;
+
+noBtn.style.left=Math.random()*maxX+"px";
+noBtn.style.top=Math.random()*maxY+"px";
+
+noSize*=0.8;
+
+noBtn.style.transform="scale("+noSize+")";
+
+if(noIndex<noTexts.length){
+
+noBtn.innerText=noTexts[noIndex];
+noIndex++;
+
+}
+
+});
+
+noBtn.addEventListener("click",()=>{
+
+alert("bawal and no bibi!");
+
+});
+
+function yesClick(){
+
+document.getElementById("finalMessage").style.display="block";
+
+createConfetti();
+
+document.body.style.background="linear-gradient(135deg,#ff4d88,#ff99cc,#ffe6f2)";
+
+}
+
+function createConfetti(){
+
+let hearts=["💖","💕","💗","💘","❤️"];
+
+for(let i=0;i<50;i++){
+
+let conf=document.createElement("div");
+
+conf.className="confetti";
+
+conf.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+conf.style.left=Math.random()*100+"vw";
+
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>conf.remove(),5000);
+
+}
+
+}
+
+function openEnvelope(){
+
+document.getElementById("envelopeScreen").style.display="none";
+
+document.getElementById("mainBox").style.display="block";
+
+}
+
+let playing=false;
+
+function toggleMusic(){
+
+let music=document.getElementById("music");
+
+if(!playing){
+
+music.play();
+
+playing=true;
+
+}else{
+
+music.pause();
+
+playing=false;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
